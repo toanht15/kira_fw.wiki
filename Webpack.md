@@ -69,7 +69,7 @@ greet();
 var path = require('path');
 
 module.exports = {
-  entry: './js/index.js',
+  entry: './src/index.js',
   output: {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'dist')
@@ -78,12 +78,12 @@ module.exports = {
 ```
 
 このファイルはwebpackのconfigのファイルです。
-* entryとは他のjsファイルを参照しているmainのjsファイルを記述する。require文やimport文が記述されているファイルをここに書く。
-* outputはjsファイルを一つにまとめて出力するファイルについて記述する。今回は/dist/bundle.jsがwebpackコマンドを実行することによってできる。
+* entryとは他のjsファイルを参照しているmainのjsファイルを記述します。require文やimport文が記述されているファイルをここに書きます。
+* outputはjsファイルを一つにまとめて出力するファイルについて記述します。今回は/dist/bundle.jsがwebpackコマンドを実行することによってできます。
 
 ### 実施
 
-`npm run build`というコマンドを実行して、ブラウザでHTMLファイルを開いて、以下の結果となります。
+`webpack`というコマンドを実行して、ブラウザでHTMLファイルを開いて、以下の結果となります。
 
 ![結果](https://tutorialzine.com/media/2017/04/console-greet.png)
 
