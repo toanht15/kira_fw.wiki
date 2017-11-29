@@ -14,19 +14,91 @@ webpackの概要と基本的な使い方を個人的に紹介したいと思い�
 ![webpack](https://ics.media/wp-content/uploads/2016/05/160519_webpack_is.png)
 
 ## 使い方
-### セットアップ
-npmで新規プロジェクトを始め、webpackをインストールします。
+### インストール
+以下のコマンドを実行してください。
+
+`npm install webpack -g`
+
+### デモプロジェクトの作成
 
 ```
 mkdir webpack-demo
 cd webpack-demo
-npm init -y
-npm install webpack@beta --save-dev
 mkdir src
-touch index.html src/app.js webpack.config.js
+touch index.html src/index.js src/greeter.js webpack.config.js
 ```
 
-コマンドの実行で自分のプロジェクトにwebpackをインストールできます。
---save-devオプションをつけることでpackage.jsonにインストールしたモジュールをdevDependenciesに自動で追加記述してくれます。
-
 インストール後、ファイルを以下のように編集します。
+
+* greeter.js
+
+```
+function greet() {
+    console.log('Have a great day!');
+};
+
+export default greet;
+```
+
+* index.js
+
+```
+import greet from './greeter.js';
+
+console.log("I'm the entry point");
+greet();
+```
+
+* index.html
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <script type="text/javascript" src="./dist/bundle.js"></script>
+</body>
+</html>
+```
+
+* webpack.config.js
+```
+var path = require('path');
+
+module.exports = {
+  entry: './js/index.js',
+  output: {
+    filename: 'bundle.js',
+    path: path.resolve(__dirname, 'dist')
+  }
+};
+```
+
+このファイルはwebpackのconfigのファイルです。
+* entryとは他のjsファイルを参照しているmainのjsファイルを記述する。require文やimport文が記述されているファイルをここに書く。
+* outputはjsファイルを一つにまとめて出力するファイルについて記述する。今回は/dist/bundle.jsがwebpackコマンドを実行することによってできる。
+
+### 実施
+
+`npm run build`というコマンドを実行して、ブラウザでHTMLファイルを開いて、以下の結果となります。
+
+![結果](https://tutorialzine.com/media/2017/04/console-greet.png)
+
+index.js(エントリーポイント)とgreeterモジュールはbundle.jsという1つのファイルにコンパイルされ、ブラウザによって実行されました。 
+
+これまでに起こったことの簡単なフローチャートは以下となります。
+
+![Flowchart](https://tutorialzine.com/media/2017/04/webpack-flow-1.png)
+
+## 最後に
+
+なんとなくwebpackについて理解して頂けたでしょうか？
+
+もっと知りたい方は以下の参考リンクに進んでみてください。
+
+[Webpackってどんなもの？](http://qiita.com/kmszk/items/45fb4690ace32216ca25)
+
+[最新版で学ぶwebpack 3入門 – JavaScript開発で人気のバンドルツール](https://ics.media/entry/12140)
